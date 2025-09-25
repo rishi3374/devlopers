@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Code2, Users, Briefcase, MessageSquare, ArrowRight } from 'lucide-react';
+import { Feed } from './Feed';
 
 export const Home: React.FC = () => {
   return (
@@ -88,6 +89,20 @@ export const Home: React.FC = () => {
                 Engage in discussions, share knowledge, and collaborate on projects.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Community Feed Section */}
+      <section className="py-24 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <h2 className="text-4xl font-bold text-gray-900 mb-2">Community Feed</h2>
+            <p className="text-lg text-gray-600">See what developers are sharing right now</p>
+          </div>
+          <div className="flex justify-center">
+            {/* Feed already centers itself to max-w-2xl */}
+            <Feed />
           </div>
         </div>
       </section>

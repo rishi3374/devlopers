@@ -139,8 +139,8 @@ export const Feed: React.FC = () => {
   return (
     <div className="max-w-2xl mx-auto py-8 px-4">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Your Feed</h1>
-        <p className="text-gray-600">Stay updated with the latest from developers you follow</p>
+        <h1 className="text-2xl font-bold text-primary-800 dark:text-white mb-2">Your Feed</h1>
+        <p className="text-secondary-600 dark:text-secondary-300">Stay updated with the latest from developers you follow</p>
         
         {/* Search Section */}
         <div className="mt-6 mb-4">
@@ -150,17 +150,17 @@ export const Feed: React.FC = () => {
               placeholder="Search posts, authors, skills, or code..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-4 py-3 pl-10 pr-20 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-3 pl-10 pr-20 border border-secondary-300 dark:border-secondary-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-secondary-700 text-secondary-900 dark:text-white"
             />
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="h-5 w-5 text-secondary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </div>
             {searchQuery && (
               <button
                 onClick={handleClearSearch}
-                className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
+                className="absolute inset-y-0 right-0 pr-3 flex items-center text-secondary-400 hover:text-secondary-600"
               >
                 <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -171,39 +171,39 @@ export const Feed: React.FC = () => {
           
           {/* Search Filters */}
           <div className="mt-3 flex flex-wrap gap-3">
-            <label className="flex items-center space-x-2 text-sm">
+            <label className="flex items-center space-x-2 text-sm text-secondary-700 dark:text-secondary-300">
               <input
                 type="checkbox"
                 checked={searchFilters.content}
                 onChange={(e) => setSearchFilters(prev => ({ ...prev, content: e.target.checked }))}
-                className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                className="rounded border-secondary-300 text-primary-600 focus:ring-primary-500"
               />
               <span>Content</span>
             </label>
-            <label className="flex items-center space-x-2 text-sm">
+            <label className="flex items-center space-x-2 text-sm text-secondary-700 dark:text-secondary-300">
               <input
                 type="checkbox"
                 checked={searchFilters.author}
                 onChange={(e) => setSearchFilters(prev => ({ ...prev, author: e.target.checked }))}
-                className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                className="rounded border-secondary-300 text-primary-600 focus:ring-primary-500"
               />
               <span>Author</span>
             </label>
-            <label className="flex items-center space-x-2 text-sm">
+            <label className="flex items-center space-x-2 text-sm text-secondary-700 dark:text-secondary-300">
               <input
                 type="checkbox"
                 checked={searchFilters.skills}
                 onChange={(e) => setSearchFilters(prev => ({ ...prev, skills: e.target.checked }))}
-                className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                className="rounded border-secondary-300 text-primary-600 focus:ring-primary-500"
               />
               <span>Skills</span>
             </label>
-            <label className="flex items-center space-x-2 text-sm">
+            <label className="flex items-center space-x-2 text-sm text-secondary-700 dark:text-secondary-300">
               <input
                 type="checkbox"
                 checked={searchFilters.code}
                 onChange={(e) => setSearchFilters(prev => ({ ...prev, code: e.target.checked }))}
-                className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                className="rounded border-secondary-300 text-primary-600 focus:ring-primary-500"
               />
               <span>Code</span>
             </label>
@@ -211,13 +211,13 @@ export const Feed: React.FC = () => {
           
           {/* Search Results Info */}
           {searchQuery && (
-            <div className="mt-2 text-sm text-gray-600">
+            <div className="mt-2 text-sm text-secondary-600 dark:text-secondary-400">
               Found {filteredPosts.length} post{filteredPosts.length !== 1 ? 's' : ''} matching "{searchQuery}"
             </div>
           )}
         </div>
         
-        <div className="mt-4 text-sm text-gray-500">
+        <div className="mt-4 text-sm text-secondary-500 dark:text-secondary-400">
           {filteredPosts.length} posts from your network
         </div>
         
@@ -225,19 +225,19 @@ export const Feed: React.FC = () => {
         <div className="mt-6 flex gap-3 flex-wrap">
           <button
             onClick={handleAddRandomPost}
-            className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+            className="px-4 py-2 bg-accent-600 text-white rounded-lg hover:bg-accent-700 transition-colors shadow-sm"
           >
             Add Random Post
           </button>
           <button
             onClick={handleGenerateMore}
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors shadow-sm"
           >
             Generate More Posts
           </button>
           <button
             onClick={handleClearPosts}
-            className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+            className="px-4 py-2 bg-neutral-600 text-white rounded-lg hover:bg-neutral-700 transition-colors shadow-sm"
           >
             Clear All Posts
           </button>
@@ -258,14 +258,14 @@ export const Feed: React.FC = () => {
 
       {filteredPosts.length === 0 && searchQuery && (
         <div className="text-center py-12">
-          <p className="text-gray-500 text-lg">No posts found matching "{searchQuery}"</p>
-          <p className="text-gray-400 text-sm mt-2">Try adjusting your search terms or filters</p>
+          <p className="text-secondary-500 dark:text-secondary-400 text-lg">No posts found matching "{searchQuery}"</p>
+          <p className="text-secondary-400 dark:text-secondary-500 text-sm mt-2">Try adjusting your search terms or filters</p>
         </div>
       )}
 
       {filteredPosts.length === 0 && !searchQuery && (
         <div className="text-center py-12">
-          <p className="text-gray-500 text-lg">No posts yet. Click "Generate More Posts" to get started!</p>
+          <p className="text-secondary-500 dark:text-secondary-400 text-lg">No posts yet. Click "Generate More Posts" to get started!</p>
         </div>
       )}
     </div>

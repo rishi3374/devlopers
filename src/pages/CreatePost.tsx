@@ -146,6 +146,7 @@ export const CreatePost: React.FC = () => {
                   ))}
                 </select>
               </div>
+              
 
               <div>
                 <label htmlFor="code" className="block text-sm font-medium text-gray-700 mb-2">

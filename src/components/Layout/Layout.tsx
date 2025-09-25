@@ -28,7 +28,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   }, [setTheme]);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors">
+    <div className="min-h-screen bg-secondary-50 dark:bg-secondary-900 transition-colors">
       <Header />
       <div className="flex">
         {isAuthenticated && <Sidebar />}
